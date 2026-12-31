@@ -57,7 +57,7 @@ It is fully interrupt driven and sleeps between events:
 
 ![System Overview](board_annotated.jpg)
 
-*Annotated photo of the NUCLEO-F401RE and breadboard. The original photo is `board.jpg`.*
+*Annotated photo of the NUCLEO-F401RE and breadboard.*
 
 The NUCLEO-F401RE (right) is wired to a breadboard (left) carrying:
 
@@ -129,10 +129,10 @@ The left / pause / right / pause loop runs 3 times (`WASH_CYCLE_COUNT`), then th
 stm32-washing-machine-controller/
 ├── main.c                 controller source code
 ├── README.md              this file
-├── board.jpg              original photo of the board and breadboard
 ├── board_annotated.jpg    annotated photo (System Overview)
 ├── grafcet_main.png       main GRAFCET flowchart
-└── grafcet_wash.png       wash sub-GRAFCET flowchart
+├── grafcet_wash.png       wash sub-GRAFCET flowchart
+└── cubemx_pinout.png      STM32CubeMX pin configuration
 ```
 
 The main logic is implemented in a single file: `main.c`
@@ -161,7 +161,7 @@ Press **B1** to return to idle (everything off), then **B1** again to arm.
 ## ⚙️ Setup & Build Instructions
 
 1. Open **STM32CubeIDE** and import or create a project for the **NUCLEO-F401RE**.
-2. Configure the pins as in the Hardware Mapping table (or use the CubeMX project provided).
+2. Configure the pins as in the Hardware Mapping table.
 3. Replace `Core/Src/main.c` with the `main.c` from this repository.
 4. Choose the **Debug** configuration and click **Build** to verify compilation.
 5. Connect the board over USB (ST-LINK) and click **Run** or **Debug**.
@@ -186,6 +186,8 @@ with the `MX_..._Init()` functions in `main.c`.
 | Voltage scale | Scale 2 |
 
 ### GPIO
+
+![CubeMX pin configuration](cubemx_pinout.png)
 
 | Pin | Mode | Pull | Speed | Use |
 |---|---|---|---|---|
